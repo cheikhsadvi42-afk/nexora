@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nexora</title>
+<style>
+  :root{--bg:#f6f7fb;--card:#fff;--text:#14161f;--muted:#6b7080;--accent:#5b5bf0;--line:#e4e6ef}
+  @media (prefers-color-scheme:dark){:root{--bg:#0f1117;--card:#181b25;--text:#eef0f6;--muted:#8d93a6;--accent:#7c7cff;--line:#272b38}}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:84px}
+  header{display:flex;justify-content:space-between;align-items:center;padding:calc(16px + env(safe-area-inset-top)) 20px 12px}
+  .logo{font-size:22px;font-weight:700;color:var(--accent)}
+  .lang{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:20px;padding:6px 14px;font-size:14px;cursor:pointer}
+  main{padding:8px 20px}
+  h1{font-size:24px;margin-bottom:6px}
+  .sub{color:var(--muted);margin-bottom:20px;line-height:1.6}
+  .empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:32px 20px;text-align:center}
+  .empty p{color:var(--muted);margin-bottom:16px}
+  .btn{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:12px 22px;font-size:16px;font-weight:600;cursor:pointer}
+  nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+  nav button{flex:1;background:none;border:0;color:var(--muted);font-size:13px;padding:6px;cursor:pointer}
+  nav button.active{color:var(--accent);font-weight:600}
+  nav span{display:block;font-size:20px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Nexora</div>
+  <button class="lang" id="langBtn"></button>
+</header>
+
+<main>
+  <h1 data-i18n="welcome"></h1>
+  <p class="sub" data-i18n="intro"></p>
+  <div class="empty">
+    <p data-i18n="empty"></p>
+    <button class="btn" data-i18n="newProject"></button>
+  </div>
+</main>
+
+<nav>
+  <button class="active"><span>🏠</span><b data-i18n="home"></b></button>
+  <button><span>📁</span><b data-i18n="projects"></b></button>
+  <button><span>✨</span><b data-i18n="ai"></b></button>
+  <button><span>👤</span><b data-i18n="account"></b></button>
+</nav>
+
+<script>
+const T = {
+  ar: {
+    welcome: "مرحبًا بك في Nexora",
+    intro: "أنشئ مشاريعك واحفظها وطوّرها بمساعدة الذكاء الاصطناعي.",
+    empty: "لا توجد مشاريع بعد. ابدأ بأول مشروع لك.",
+    newProject: "مشروع جديد",
+    home: "الرئيسية", projects: "مشاريعي", ai: "الذكاء", account: "حسابي",
+    switchTo: "Français"
+  },
+  fr: {
+    welcome: "Bienvenue sur Nexora",
+    intro: "Créez, enregistrez et développez vos projets avec l’aide de l’IA.",
+    empty: "Aucun projet pour le moment. Commencez votre premier projet.",
+    newProject: "Nouveau projet",
+    home: "Accueil", projects: "Projets", ai: "IA", account: "Compte",
+    switchTo: "العربية"
+  }
+};
+
+function setLang(lang) {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t[el.dataset.i18n]);
+  document.getElementById("langBtn").textContent = t.switchTo;
+  try { localStorage.setItem("nexora-lang", lang); } catch (e) {}
+}
+
+document.getElementById("langBtn").addEventListener("click", () => {
+  setLang(document.documentElement.lang === "ar" ? "fr" : "ar");
+});
+
+let saved = "ar";
+try { saved = localStorage.getItem("nexora-lang") || "ar"; } catch (e) {}
+setLang(saved);
+</script>
+</body>
+</html>
